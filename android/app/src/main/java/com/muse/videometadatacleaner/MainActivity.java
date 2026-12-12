@@ -112,7 +112,7 @@ public class MainActivity extends Activity {
 
         progressBar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         progressBar.setMax(100);
-        progressBar.showProgress(0);
+        progressBar.setProgress(0);
         LinearLayout.LayoutParams pbParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, dp(10));
         pbParams.topMargin = dp(20);
@@ -205,7 +205,7 @@ public class MainActivity extends Activity {
     }
 
     private void showProgress(int percent) {
-        progressBar.showProgress(Math.max(0, Math.min(100, percent)));
+        progressBar.setProgress(Math.max(0, Math.min(100, percent)));
     }
 
     private void postProgress(int percent, String status) {
