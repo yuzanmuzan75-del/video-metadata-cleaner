@@ -112,7 +112,7 @@ public class MainActivity extends Activity {
 
         progressBar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         progressBar.setMax(100);
-        progressBar.setProgress(0);
+        progressBar.showProgress(0);
         LinearLayout.LayoutParams pbParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, dp(10));
         pbParams.topMargin = dp(20);
@@ -166,27 +166,27 @@ public class MainActivity extends Activity {
         busy = true;
         pickButton.setEnabled(false);
         resultView.setText("");
-        setProgress(0);
+        showProgress(0);
         setStatus("Membersihkan metadata…");
         executor.execute(() -> {
             try {
                 String message = cleanVideo(uri);
                 mainHandler.post(() -> {
-                    setProgress(100);
+                    showProgress(100);
                     setStatus("Selesai.");
                     resultView.setText(message);
                     finishJob();
                 });
             } catch (CleanException e) {
                 mainHandler.post(() -> {
-                    setProgress(0);
+                    showProgress(0);
                     setStatus("Gagal: " + e.getMessage());
                     resultView.setText("");
                     finishJob();
                 });
             } catch (Exception e) {
                 mainHandler.post(() -> {
-                    setProgress(0);
+                    showProgress(0);
                     setStatus("Gagal: " + safeMessage(e));
                     resultView.setText("");
                     finishJob();
@@ -204,13 +204,13 @@ public class MainActivity extends Activity {
         statusView.setText(text);
     }
 
-    private void setProgress(int percent) {
-        progressBar.setProgress(Math.max(0, Math.min(100, percent)));
+    private void showProgress(int percent) {
+        progressBar.showProgress(Math.max(0, Math.min(100, percent)));
     }
 
     private void postProgress(int percent, String status) {
         mainHandler.post(() -> {
-            setProgress(percent);
+            showProgress(percent);
             if (status != null) setStatus(status);
         });
     }
@@ -410,7 +410,7 @@ public class MainActivity extends Activity {
     /** Hapus kunci metadata yang mungkin menempel di format track. */
     private static void stripFormatMetadata(MediaFormat format) {
         String[] keys = {
-                MediaFormat.KEY_TITLE,
+                "title",
                 "comment", "description", "encoder", "location",
                 "creation-time", "date", "artist", "album", "composer",
                 "genre", "copyright", "make", "model", "software",
