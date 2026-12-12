@@ -1,21 +1,22 @@
 apply plugin: 'com.android.application'
 
-// Perbaikan v1.0 (commit 16b3dacd): jangan hapus — tanpa ini build gagal
-// checkDebugDuplicateClasses (kotlin-stdlib 1.8.22 vs kotlin-stdlib-jdk7/jdk8 1.6.21).
+// Pin sama seperti template phone-service-guide yang terbukti jalan.
+// Jangan hapus exclude kotlin-stdlib di bawah: tanpa ini build template
+// pernah gagal checkDebugDuplicateClasses.
 configurations.all {
     exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
     exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
 }
 
 android {
-    namespace = "com.muse.phoneservice"
+    namespace = "com.muse.videometadatacleaner"
     compileSdk 36
     defaultConfig {
-        applicationId "com.muse.phoneservice"
+        applicationId "com.muse.videometadatacleaner"
         minSdkVersion 24
         targetSdkVersion 36
-        versionCode 3
-        versionName "1.2.0"
+        versionCode 1
+        versionName "1.0.0"
     }
     buildTypes {
         release {
@@ -29,6 +30,6 @@ android {
     }
 }
 
+// Tanpa dependensi eksternal: hanya Android SDK bawaan, APK kecil.
 dependencies {
-    implementation 'androidx.appcompat:appcompat:1.7.1'
 }
